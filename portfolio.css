@@ -581,6 +581,8 @@ body.is-ready .resume-panel {
   left: 58vw;
 
   width: 278px;
+  max-height: calc(100vh - 130px);
+  overflow-y: auto;
 
   opacity: 0;
   transform: translateY(13px);
@@ -779,6 +781,34 @@ body.is-ready .resume-panel {
   transform: scaleX(1);
 }
 
+.resume-portfolios {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 9px;
+  margin-top: 28px;
+  padding-bottom: 4px;
+}
+
+.resume-portfolios .resume-highlight {
+  margin-bottom: 0;
+}
+
+.resume-portfolios a {
+  color: rgba(17, 17, 17, 0.86);
+  font-size: 13px;
+  line-height: 1.5;
+  text-decoration: underline 1px var(--soft-ink);
+  text-underline-offset: 4px;
+  transition: text-decoration-color 280ms ease, text-underline-offset 280ms ease;
+}
+
+.resume-portfolios a:hover,
+.resume-portfolios a:focus-visible {
+  text-decoration-color: var(--ink);
+  text-underline-offset: 2px;
+}
+
 @media (max-width: 1100px) {
   .resume-panel {
     width: 245px;
@@ -808,7 +838,8 @@ body.is-ready .resume-panel {
 
     width: auto !important;
 
-    padding-bottom: 170px;
+    max-height: calc(52vh - 16px);
+    max-height: calc(100dvh - 48vh - 16px);
   }
 
   .resume-entry--shifted {
